@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>机场试用测速怎样少耗流量？用固定大小下载做对照 · 稳定机场推荐</title>
-<meta name="description" content="用HTTP Range请求固定范围，预设大小与时间限制，并核对206、Content-Range、实际字节及退出码；控制测试用量而不承诺精确套餐扣量。">
+<meta name="description" content="机场试用测速如何减少流量消耗？使用curl与HTTP Range对同一公开测试文件请求固定10MiB范围，预设大小和时间限制，核对206响应、Content-Range、实际下载字节和退出码。通过同条件多次下载记录平均速度与失败次数，并结合套餐余额和计费倍率评估测试用量，避免误解为精确的扣量上限。">
 <meta name="keywords" content="机场试用,固定大小测速,curl range,机场推荐">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.wdjichang.cc/posts/fixed-size-download-test/">
 <meta property="og:title" content="机场试用测速怎样少耗流量？用固定大小下载做对照">
-<meta property="og:description" content="用HTTP Range请求固定范围，预设大小与时间限制，并核对206、Content-Range、实际字节及退出码；控制测试用量而不承诺精确套餐扣量。">
+<meta property="og:description" content="机场试用测速如何减少流量消耗？使用curl与HTTP Range对同一公开测试文件请求固定10MiB范围，预设大小和时间限制，核对206响应、Content-Range、实际下载字节和退出码。通过同条件多次下载记录平均速度与失败次数，并结合套餐余额和计费倍率评估测试用量，避免误解为精确的扣量上限。">
 <meta property="og:url" content="https://www.wdjichang.cc/posts/fixed-size-download-test/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="稳定机场推荐">
@@ -17,10 +17,10 @@
 <meta property="og:image" content="https://www.wdjichang.cc/assets/media/c01cd6e4-e64a-4ae6-8b11-17cbf16c3ccd.png"><meta property="og:image:alt" content="稳定机场推荐">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="机场试用测速怎样少耗流量？用固定大小下载做对照">
-<meta name="twitter:description" content="用HTTP Range请求固定范围，预设大小与时间限制，并核对206、Content-Range、实际字节及退出码；控制测试用量而不承诺精确套餐扣量。">
+<meta name="twitter:description" content="机场试用测速如何减少流量消耗？使用curl与HTTP Range对同一公开测试文件请求固定10MiB范围，预设大小和时间限制，核对206响应、Content-Range、实际下载字节和退出码。通过同条件多次下载记录平均速度与失败次数，并结合套餐余额和计费倍率评估测试用量，避免误解为精确的扣量上限。">
 <meta name="twitter:image" content="https://www.wdjichang.cc/assets/media/c01cd6e4-e64a-4ae6-8b11-17cbf16c3ccd.png">
-<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-09-27T09:07:43&#43;08:00"><meta property="article:modified_time" content="2026-11-04T17:32:22&#43;08:00"><meta property="article:tag" content="客户端连接与排障">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wdjichang.cc/posts/fixed-size-download-test/#article","@type":"BlogPosting","author":{"@type":"Person","name":"王牌飞行员"},"dateModified":"2026-11-04T17:32:22+08:00","datePublished":"2026-09-27T09:07:43+08:00","description":"用HTTP Range请求固定范围，预设大小与时间限制，并核对206、Content-Range、实际字节及退出码；控制测试用量而不承诺精确套餐扣量。","headline":"机场试用测速怎样少耗流量？用固定大小下载做对照","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wdjichang.cc/posts/fixed-size-download-test/","@type":"WebPage"},"url":"https://www.wdjichang.cc/posts/fixed-size-download-test/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wdjichang.cc/","name":"稳定机场推荐","position":1},{"@type":"ListItem","item":"https://www.wdjichang.cc/posts/fixed-size-download-test/","name":"机场试用测速怎样少耗流量？用固定大小下载做对照","position":2}]}]}</script>
+<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-09-27T09:07:43&#43;08:00"><meta property="article:modified_time" content="2026-12-04T20:18:49&#43;08:00"><meta property="article:tag" content="客户端连接与排障">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wdjichang.cc/posts/fixed-size-download-test/#article","@type":"BlogPosting","author":{"@type":"Person","name":"王牌飞行员"},"dateModified":"2026-12-04T20:18:49+08:00","datePublished":"2026-09-27T09:07:43+08:00","description":"机场试用测速如何减少流量消耗？使用curl与HTTP Range对同一公开测试文件请求固定10MiB范围，预设大小和时间限制，核对206响应、Content-Range、实际下载字节和退出码。通过同条件多次下载记录平均速度与失败次数，并结合套餐余额和计费倍率评估测试用量，避免误解为精确的扣量上限。","headline":"机场试用测速怎样少耗流量？用固定大小下载做对照","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wdjichang.cc/posts/fixed-size-download-test/","@type":"WebPage"},"url":"https://www.wdjichang.cc/posts/fixed-size-download-test/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wdjichang.cc/","name":"稳定机场推荐","position":1},{"@type":"ListItem","item":"https://www.wdjichang.cc/posts/fixed-size-download-test/","name":"机场试用测速怎样少耗流量？用固定大小下载做对照","position":2}]}]}</script>
 
 <script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
 <link rel="stylesheet" href="https://www.wdjichang.cc/assets/theme/style.css">

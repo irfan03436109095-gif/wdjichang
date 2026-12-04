@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>机场试用总是偶发断流？用持续下载与重试次数做稳定性记录 · 稳定机场推荐</title>
-<meta name="description" content="机场试用如何判断偶发断流？用curl持续传输、退出码、有限重试和多时段对照记录稳定性，避免用一次测速下结论。">
+<meta name="description" content="机场试用经常偶发断流或下载停滞？使用curl持续传输和有限重试，记录实际传输时间、退出码、尝试次数及流量消耗。教程解释连接超时、总超时、长期低速和预设截止的区别，提供可重复的下载对照方法。结合换节点、换接入网络和常用时段的真实任务，判断故障范围与恢复情况。">
 <meta name="keywords" content="机场试用,机场断流,稳定性测试">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.wdjichang.cc/posts/airport-trial-disconnect-log/">
 <meta property="og:title" content="机场试用总是偶发断流？用持续下载与重试次数做稳定性记录">
-<meta property="og:description" content="机场试用如何判断偶发断流？用curl持续传输、退出码、有限重试和多时段对照记录稳定性，避免用一次测速下结论。">
+<meta property="og:description" content="机场试用经常偶发断流或下载停滞？使用curl持续传输和有限重试，记录实际传输时间、退出码、尝试次数及流量消耗。教程解释连接超时、总超时、长期低速和预设截止的区别，提供可重复的下载对照方法。结合换节点、换接入网络和常用时段的真实任务，判断故障范围与恢复情况。">
 <meta property="og:url" content="https://www.wdjichang.cc/posts/airport-trial-disconnect-log/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="稳定机场推荐">
@@ -17,10 +17,10 @@
 <meta property="og:image" content="https://www.wdjichang.cc/assets/media/c01cd6e4-e64a-4ae6-8b11-17cbf16c3ccd.png"><meta property="og:image:alt" content="稳定机场推荐">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="机场试用总是偶发断流？用持续下载与重试次数做稳定性记录">
-<meta name="twitter:description" content="机场试用如何判断偶发断流？用curl持续传输、退出码、有限重试和多时段对照记录稳定性，避免用一次测速下结论。">
+<meta name="twitter:description" content="机场试用经常偶发断流或下载停滞？使用curl持续传输和有限重试，记录实际传输时间、退出码、尝试次数及流量消耗。教程解释连接超时、总超时、长期低速和预设截止的区别，提供可重复的下载对照方法。结合换节点、换接入网络和常用时段的真实任务，判断故障范围与恢复情况。">
 <meta name="twitter:image" content="https://www.wdjichang.cc/assets/media/c01cd6e4-e64a-4ae6-8b11-17cbf16c3ccd.png">
-<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-09-24T10:11:16&#43;08:00"><meta property="article:modified_time" content="2026-11-04T17:32:24&#43;08:00"><meta property="article:tag" content="机场套餐与试用">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wdjichang.cc/posts/airport-trial-disconnect-log/#article","@type":"BlogPosting","author":{"@type":"Person","name":"王牌飞行员"},"dateModified":"2026-11-04T17:32:24+08:00","datePublished":"2026-09-24T10:11:16+08:00","description":"机场试用如何判断偶发断流？用curl持续传输、退出码、有限重试和多时段对照记录稳定性，避免用一次测速下结论。","headline":"机场试用总是偶发断流？用持续下载与重试次数做稳定性记录","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wdjichang.cc/posts/airport-trial-disconnect-log/","@type":"WebPage"},"url":"https://www.wdjichang.cc/posts/airport-trial-disconnect-log/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wdjichang.cc/","name":"稳定机场推荐","position":1},{"@type":"ListItem","item":"https://www.wdjichang.cc/posts/airport-trial-disconnect-log/","name":"机场试用总是偶发断流？用持续下载与重试次数做稳定性记录","position":2}]}]}</script>
+<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-09-24T10:11:16&#43;08:00"><meta property="article:modified_time" content="2026-12-04T20:17:43&#43;08:00"><meta property="article:tag" content="机场套餐与试用">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wdjichang.cc/posts/airport-trial-disconnect-log/#article","@type":"BlogPosting","author":{"@type":"Person","name":"王牌飞行员"},"dateModified":"2026-12-04T20:17:43+08:00","datePublished":"2026-09-24T10:11:16+08:00","description":"机场试用经常偶发断流或下载停滞？使用curl持续传输和有限重试，记录实际传输时间、退出码、尝试次数及流量消耗。教程解释连接超时、总超时、长期低速和预设截止的区别，提供可重复的下载对照方法。结合换节点、换接入网络和常用时段的真实任务，判断故障范围与恢复情况。","headline":"机场试用总是偶发断流？用持续下载与重试次数做稳定性记录","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wdjichang.cc/posts/airport-trial-disconnect-log/","@type":"WebPage"},"url":"https://www.wdjichang.cc/posts/airport-trial-disconnect-log/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wdjichang.cc/","name":"稳定机场推荐","position":1},{"@type":"ListItem","item":"https://www.wdjichang.cc/posts/airport-trial-disconnect-log/","name":"机场试用总是偶发断流？用持续下载与重试次数做稳定性记录","position":2}]}]}</script>
 
 <script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
 <link rel="stylesheet" href="https://www.wdjichang.cc/assets/theme/style.css">

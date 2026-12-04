@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>代理后频繁掉登录怎么办？负载均衡与出口IP检查 · 稳定机场推荐</title>
-<meta name="description" content="针对Mihomo负载均衡配置，比较固定节点与不同策略的完整会话，核对出口路径和网站验证情况，排查登录异常的可能原因。">
+<meta name="description" content="代理后频繁掉登录、反复要求验证怎么办？从Mihomo负载均衡策略、出口IP变化和实际业务连接记录入手，比较固定节点A、B与原均衡组的完整会话表现。解释轮询、一致性哈希和粘性会话的差别，如何记录文档编辑、保存及重新连接结果，并区分节点选择、账号状态、浏览器Cookie与网站风控等可能原因。">
 <meta name="keywords" content="代理频繁掉登录,Mihomo负载均衡,出口IP变化,Clash登录异常">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.wdjichang.cc/posts/load-balance-session-check/">
 <meta property="og:title" content="代理后频繁掉登录怎么办？负载均衡与出口IP检查">
-<meta property="og:description" content="针对Mihomo负载均衡配置，比较固定节点与不同策略的完整会话，核对出口路径和网站验证情况，排查登录异常的可能原因。">
+<meta property="og:description" content="代理后频繁掉登录、反复要求验证怎么办？从Mihomo负载均衡策略、出口IP变化和实际业务连接记录入手，比较固定节点A、B与原均衡组的完整会话表现。解释轮询、一致性哈希和粘性会话的差别，如何记录文档编辑、保存及重新连接结果，并区分节点选择、账号状态、浏览器Cookie与网站风控等可能原因。">
 <meta property="og:url" content="https://www.wdjichang.cc/posts/load-balance-session-check/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="稳定机场推荐">
@@ -17,10 +17,10 @@
 <meta property="og:image" content="https://www.wdjichang.cc/assets/media/c01cd6e4-e64a-4ae6-8b11-17cbf16c3ccd.png"><meta property="og:image:alt" content="稳定机场推荐">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="代理后频繁掉登录怎么办？负载均衡与出口IP检查">
-<meta name="twitter:description" content="针对Mihomo负载均衡配置，比较固定节点与不同策略的完整会话，核对出口路径和网站验证情况，排查登录异常的可能原因。">
+<meta name="twitter:description" content="代理后频繁掉登录、反复要求验证怎么办？从Mihomo负载均衡策略、出口IP变化和实际业务连接记录入手，比较固定节点A、B与原均衡组的完整会话表现。解释轮询、一致性哈希和粘性会话的差别，如何记录文档编辑、保存及重新连接结果，并区分节点选择、账号状态、浏览器Cookie与网站风控等可能原因。">
 <meta name="twitter:image" content="https://www.wdjichang.cc/assets/media/c01cd6e4-e64a-4ae6-8b11-17cbf16c3ccd.png">
-<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-10-03T09:19:11&#43;08:00"><meta property="article:modified_time" content="2026-10-28T17:57:42&#43;08:00"><meta property="article:tag" content="机场套餐与试用"><meta property="article:tag" content="客户端连接与排障">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wdjichang.cc/posts/load-balance-session-check/#article","@type":"BlogPosting","author":{"@type":"Person","name":"王牌飞行员"},"dateModified":"2026-10-28T17:57:42+08:00","datePublished":"2026-10-03T09:19:11+08:00","description":"针对Mihomo负载均衡配置，比较固定节点与不同策略的完整会话，核对出口路径和网站验证情况，排查登录异常的可能原因。","headline":"代理后频繁掉登录怎么办？负载均衡与出口IP检查","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wdjichang.cc/posts/load-balance-session-check/","@type":"WebPage"},"url":"https://www.wdjichang.cc/posts/load-balance-session-check/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wdjichang.cc/","name":"稳定机场推荐","position":1},{"@type":"ListItem","item":"https://www.wdjichang.cc/posts/load-balance-session-check/","name":"代理后频繁掉登录怎么办？负载均衡与出口IP检查","position":2}]}]}</script>
+<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-10-03T09:19:11&#43;08:00"><meta property="article:modified_time" content="2026-12-04T20:18:47&#43;08:00"><meta property="article:tag" content="机场套餐与试用"><meta property="article:tag" content="客户端连接与排障">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wdjichang.cc/posts/load-balance-session-check/#article","@type":"BlogPosting","author":{"@type":"Person","name":"王牌飞行员"},"dateModified":"2026-12-04T20:18:47+08:00","datePublished":"2026-10-03T09:19:11+08:00","description":"代理后频繁掉登录、反复要求验证怎么办？从Mihomo负载均衡策略、出口IP变化和实际业务连接记录入手，比较固定节点A、B与原均衡组的完整会话表现。解释轮询、一致性哈希和粘性会话的差别，如何记录文档编辑、保存及重新连接结果，并区分节点选择、账号状态、浏览器Cookie与网站风控等可能原因。","headline":"代理后频繁掉登录怎么办？负载均衡与出口IP检查","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wdjichang.cc/posts/load-balance-session-check/","@type":"WebPage"},"url":"https://www.wdjichang.cc/posts/load-balance-session-check/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wdjichang.cc/","name":"稳定机场推荐","position":1},{"@type":"ListItem","item":"https://www.wdjichang.cc/posts/load-balance-session-check/","name":"代理后频繁掉登录怎么办？负载均衡与出口IP检查","position":2}]}]}</script>
 
 <script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
 <link rel="stylesheet" href="https://www.wdjichang.cc/assets/theme/style.css">

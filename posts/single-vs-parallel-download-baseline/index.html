@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>机场单个下载慢、并发却快？用顺序与并发任务做对照 · 稳定机场推荐</title>
-<meta name="description" content="每个测试URL分别指定输出，固定文件、时段和路径，比较单任务完成情况与整轮并发吞吐，避免把任务数误当连接数。">
+<meta name="description" content="机场单文件下载慢，并发测速却很快？用curl的顺序传输与parallel并行模式，在同一设备、网络、时段和目标文件条件下对照。教程说明每个URL的输出设置、传输成功与失败记录、整轮耗时和总吞吐计算，以及任务数与实际连接数的区别，帮助根据单文件、多任务等实际用途选择合适的验收指标。">
 <meta name="keywords" content="机场测速,单任务下载,并发任务,curl parallel,任务成功率">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.wdjichang.cc/posts/single-vs-parallel-download-baseline/">
 <meta property="og:title" content="机场单个下载慢、并发却快？用顺序与并发任务做对照">
-<meta property="og:description" content="每个测试URL分别指定输出，固定文件、时段和路径，比较单任务完成情况与整轮并发吞吐，避免把任务数误当连接数。">
+<meta property="og:description" content="机场单文件下载慢，并发测速却很快？用curl的顺序传输与parallel并行模式，在同一设备、网络、时段和目标文件条件下对照。教程说明每个URL的输出设置、传输成功与失败记录、整轮耗时和总吞吐计算，以及任务数与实际连接数的区别，帮助根据单文件、多任务等实际用途选择合适的验收指标。">
 <meta property="og:url" content="https://www.wdjichang.cc/posts/single-vs-parallel-download-baseline/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="稳定机场推荐">
@@ -17,10 +17,10 @@
 <meta property="og:image" content="https://www.wdjichang.cc/assets/media/c01cd6e4-e64a-4ae6-8b11-17cbf16c3ccd.png"><meta property="og:image:alt" content="稳定机场推荐">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="机场单个下载慢、并发却快？用顺序与并发任务做对照">
-<meta name="twitter:description" content="每个测试URL分别指定输出，固定文件、时段和路径，比较单任务完成情况与整轮并发吞吐，避免把任务数误当连接数。">
+<meta name="twitter:description" content="机场单文件下载慢，并发测速却很快？用curl的顺序传输与parallel并行模式，在同一设备、网络、时段和目标文件条件下对照。教程说明每个URL的输出设置、传输成功与失败记录、整轮耗时和总吞吐计算，以及任务数与实际连接数的区别，帮助根据单文件、多任务等实际用途选择合适的验收指标。">
 <meta name="twitter:image" content="https://www.wdjichang.cc/assets/media/c01cd6e4-e64a-4ae6-8b11-17cbf16c3ccd.png">
-<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-09-28T09:07:09&#43;08:00"><meta property="article:modified_time" content="2026-11-04T17:32:20&#43;08:00"><meta property="article:tag" content="客户端连接与排障">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wdjichang.cc/posts/single-vs-parallel-download-baseline/#article","@type":"BlogPosting","author":{"@type":"Person","name":"王牌飞行员"},"dateModified":"2026-11-04T17:32:20+08:00","datePublished":"2026-09-28T09:07:09+08:00","description":"每个测试URL分别指定输出，固定文件、时段和路径，比较单任务完成情况与整轮并发吞吐，避免把任务数误当连接数。","headline":"机场单个下载慢、并发却快？用顺序与并发任务做对照","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wdjichang.cc/posts/single-vs-parallel-download-baseline/","@type":"WebPage"},"url":"https://www.wdjichang.cc/posts/single-vs-parallel-download-baseline/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wdjichang.cc/","name":"稳定机场推荐","position":1},{"@type":"ListItem","item":"https://www.wdjichang.cc/posts/single-vs-parallel-download-baseline/","name":"机场单个下载慢、并发却快？用顺序与并发任务做对照","position":2}]}]}</script>
+<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-09-28T09:07:09&#43;08:00"><meta property="article:modified_time" content="2026-12-04T20:18:45&#43;08:00"><meta property="article:tag" content="客户端连接与排障">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wdjichang.cc/posts/single-vs-parallel-download-baseline/#article","@type":"BlogPosting","author":{"@type":"Person","name":"王牌飞行员"},"dateModified":"2026-12-04T20:18:45+08:00","datePublished":"2026-09-28T09:07:09+08:00","description":"机场单文件下载慢，并发测速却很快？用curl的顺序传输与parallel并行模式，在同一设备、网络、时段和目标文件条件下对照。教程说明每个URL的输出设置、传输成功与失败记录、整轮耗时和总吞吐计算，以及任务数与实际连接数的区别，帮助根据单文件、多任务等实际用途选择合适的验收指标。","headline":"机场单个下载慢、并发却快？用顺序与并发任务做对照","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wdjichang.cc/posts/single-vs-parallel-download-baseline/","@type":"WebPage"},"url":"https://www.wdjichang.cc/posts/single-vs-parallel-download-baseline/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wdjichang.cc/","name":"稳定机场推荐","position":1},{"@type":"ListItem","item":"https://www.wdjichang.cc/posts/single-vs-parallel-download-baseline/","name":"机场单个下载慢、并发却快？用顺序与并发任务做对照","position":2}]}]}</script>
 
 <script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
 <link rel="stylesheet" href="https://www.wdjichang.cc/assets/theme/style.css">

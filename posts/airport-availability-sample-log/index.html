@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>机场稳定性怎么记录？用固定采样记录任务成功率 · 稳定机场推荐</title>
-<meta name="description" content="定义任务成功、固定采样和缺测口径，记录故障事件的采样边界，避免把少量检查误称为真实连续时间可用率。">
+<meta name="description" content="机场稳定性怎么测？用固定时段采样记录网页请求的任务成功率，区分成功、慢但成功、失败和缺测，并记录DNS、连接、TLS及传输阶段。提供早晚高峰七天采样示例、换节点及直连对照、最后成功和首次失败的时间边界，以及可复查的故障记录表，帮助判断试用表现，避免把少量检查当成全天连续可用率。">
 <meta name="keywords" content="机场推荐,机场稳定性,观测任务成功率,固定采样,故障记录">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.wdjichang.cc/posts/airport-availability-sample-log/">
 <meta property="og:title" content="机场稳定性怎么记录？用固定采样记录任务成功率">
-<meta property="og:description" content="定义任务成功、固定采样和缺测口径，记录故障事件的采样边界，避免把少量检查误称为真实连续时间可用率。">
+<meta property="og:description" content="机场稳定性怎么测？用固定时段采样记录网页请求的任务成功率，区分成功、慢但成功、失败和缺测，并记录DNS、连接、TLS及传输阶段。提供早晚高峰七天采样示例、换节点及直连对照、最后成功和首次失败的时间边界，以及可复查的故障记录表，帮助判断试用表现，避免把少量检查当成全天连续可用率。">
 <meta property="og:url" content="https://www.wdjichang.cc/posts/airport-availability-sample-log/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="稳定机场推荐">
@@ -17,10 +17,10 @@
 <meta property="og:image" content="https://www.wdjichang.cc/assets/media/c01cd6e4-e64a-4ae6-8b11-17cbf16c3ccd.png"><meta property="og:image:alt" content="稳定机场推荐">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="机场稳定性怎么记录？用固定采样记录任务成功率">
-<meta name="twitter:description" content="定义任务成功、固定采样和缺测口径，记录故障事件的采样边界，避免把少量检查误称为真实连续时间可用率。">
+<meta name="twitter:description" content="机场稳定性怎么测？用固定时段采样记录网页请求的任务成功率，区分成功、慢但成功、失败和缺测，并记录DNS、连接、TLS及传输阶段。提供早晚高峰七天采样示例、换节点及直连对照、最后成功和首次失败的时间边界，以及可复查的故障记录表，帮助判断试用表现，避免把少量检查当成全天连续可用率。">
 <meta name="twitter:image" content="https://www.wdjichang.cc/assets/media/c01cd6e4-e64a-4ae6-8b11-17cbf16c3ccd.png">
-<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-10-02T09:08:23&#43;08:00"><meta property="article:modified_time" content="2026-11-04T17:32:10&#43;08:00"><meta property="article:tag" content="客户端连接与排障">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wdjichang.cc/posts/airport-availability-sample-log/#article","@type":"BlogPosting","author":{"@type":"Person","name":"王牌飞行员"},"dateModified":"2026-11-04T17:32:10+08:00","datePublished":"2026-10-02T09:08:23+08:00","description":"定义任务成功、固定采样和缺测口径，记录故障事件的采样边界，避免把少量检查误称为真实连续时间可用率。","headline":"机场稳定性怎么记录？用固定采样记录任务成功率","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wdjichang.cc/posts/airport-availability-sample-log/","@type":"WebPage"},"url":"https://www.wdjichang.cc/posts/airport-availability-sample-log/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wdjichang.cc/","name":"稳定机场推荐","position":1},{"@type":"ListItem","item":"https://www.wdjichang.cc/posts/airport-availability-sample-log/","name":"机场稳定性怎么记录？用固定采样记录任务成功率","position":2}]}]}</script>
+<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-10-02T09:08:23&#43;08:00"><meta property="article:modified_time" content="2026-12-04T20:17:42&#43;08:00"><meta property="article:tag" content="客户端连接与排障">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wdjichang.cc/posts/airport-availability-sample-log/#article","@type":"BlogPosting","author":{"@type":"Person","name":"王牌飞行员"},"dateModified":"2026-12-04T20:17:42+08:00","datePublished":"2026-10-02T09:08:23+08:00","description":"机场稳定性怎么测？用固定时段采样记录网页请求的任务成功率，区分成功、慢但成功、失败和缺测，并记录DNS、连接、TLS及传输阶段。提供早晚高峰七天采样示例、换节点及直连对照、最后成功和首次失败的时间边界，以及可复查的故障记录表，帮助判断试用表现，避免把少量检查当成全天连续可用率。","headline":"机场稳定性怎么记录？用固定采样记录任务成功率","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wdjichang.cc/posts/airport-availability-sample-log/","@type":"WebPage"},"url":"https://www.wdjichang.cc/posts/airport-availability-sample-log/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wdjichang.cc/","name":"稳定机场推荐","position":1},{"@type":"ListItem","item":"https://www.wdjichang.cc/posts/airport-availability-sample-log/","name":"机场稳定性怎么记录？用固定采样记录任务成功率","position":2}]}]}</script>
 
 <script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
 <link rel="stylesheet" href="https://www.wdjichang.cc/assets/theme/style.css">
