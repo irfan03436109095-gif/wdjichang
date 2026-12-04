@@ -233,3 +233,8 @@
 :root:not(.dark) .qh-recommendations .qh-provider-actions > .qh-provider-visit:hover {
   filter: brightness(.92);
 }
+
+/* 首页推荐卡片：移除渐变与填充背景 */
+.qh-recommendations .qh-provider-card {
+  background: transparent;
+}
