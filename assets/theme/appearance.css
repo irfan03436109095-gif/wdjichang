@@ -22,3 +22,8 @@
 .qh-recommendations .qh-provider-card {
   background: transparent;
 }
+
+/* 页脚友情链接、版权及站名居中，窄屏自动换行 */
+.qh-page .site-footer { text-align: center; }
+.qh-page .friend-links { justify-content: center; }
+.qh-page .qh-footer-bottom { justify-content: center; flex-wrap: wrap; }
