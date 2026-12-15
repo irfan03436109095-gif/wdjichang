@@ -207,6 +207,30 @@
 </dialog>
 
 <script id="blog-comments-config" type="application/json">{"comments":true,"likes":true,"locale":"zh-CN","pageKey":"/p/9985cb1f-2d38-4306-86ae-57d90ce63837/","pageTitle":"机场试用前如何排除 Wi-Fi 干扰？用同一电脑做网线对照","server":"https://upfqpobmiewm.sealosgzg.site","site":"xblog-225294f9-3b3a-41a5-b0bd-b457c3837297","views":true,"viewsBase":0}</script>
-
+<script id="wd-invite-ga4-v1">
+(() => {
+  "use strict";
+  if (location.origin !== "https://www.wdjichang.cc" || window.__wdInviteGA4) return;
+  window.__wdInviteGA4 = true;
+  const invites = new Map([
+    ["https://goflybit.com/#/register?code=gPinVG8C", "invite_flybit_click"],
+    ["https://99ba.net/#/register?code=sExBbdk9", "invite_99ba_click"]
+  ]);
+  function onInvite(e) {
+    if (!e.isTrusted || e.button !== (e.type === "auxclick" ? 1 : 0)) return;
+    const a = e.target.closest && e.target.closest("a[href]");
+    const name = a && invites.get(a.href);
+    if (!name || typeof window.gtag !== "function") return;
+    const prefix = location.hash === "#wd-invite-qa" ? "qa_" : "";
+    window.gtag("event", prefix + name, {
+      send_to: "G-BEJMHKMYJ8",
+      page_location: location.origin + location.pathname,
+      invite_source_path: location.pathname
+    });
+  }
+  document.addEventListener("click", onInvite, true);
+  document.addEventListener("auxclick", onInvite, true);
+})();
+</script>
 </body>
 </html>
